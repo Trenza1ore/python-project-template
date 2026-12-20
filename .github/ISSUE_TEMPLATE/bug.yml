@@ -1,0 +1,22 @@
+name: Bug report
+description: Share a reproducible failure
+body:
+  - type: input
+    id: environment
+    attributes:
+      label: Package version, Python version and operating system
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal reproducer
+      description: Include a short command or code sample. Remove tokens and private data.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Expected and observed behavior
+    validations:
+      required: true

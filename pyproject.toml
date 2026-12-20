@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "insert-project-name-here"
+version = "0.1.0"
+description = "A typed Python package with a command-line interface"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+insert-project-name-here = "insert_project_name_here.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+insert_project_name_here = ["py.typed"]
+
+[dependency-groups]
+test = ["pytest>=8", "pytest-cov>=6"]
+quality = ["mypy>=1.14", "ruff>=0.11"]
+docs = ["sphinx>=8,<9"]
+dev = [{include-group = "quality"}, {include-group = "test"}]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+
+[tool.ruff]
+line-length = 100
+src = ["src"]
+
+[tool.ruff.lint]
+extend-select = ["I", "B", "UP"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "pep257"
+
+[tool.mypy]
+strict = true
+python_version = "3.11"
